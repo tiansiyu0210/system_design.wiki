@@ -28,6 +28,8 @@ public class User{
       this.firstName = fn;
       this.lastName = ln;
     }
+
+    //省略getter, 不用setter
     
     //all the following methods are used to set values for optional fields
     public Builder age(int age){
@@ -45,5 +47,16 @@ public class User{
 
 //example
 User user = new User.Builder("siyu", "tian").age(31).phone("3185149059").build();
+```
+
+> see  `HttpServer2.java` 
+
+
+## factory pattern
 
 ```
+
+
+
+```
+
