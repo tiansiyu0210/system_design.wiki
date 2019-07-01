@@ -42,3 +42,44 @@ public void shuffle(){
 
 Class play:
   **field**: Deck deck;  Hands[] hands;  HIT_UNTIL = 16;
+
+
+
+## Design an In-memory file system
+
+Main functionalists:
+
+1. file directions : A directory contains files/sub-directions
+
+2. 
+
+Base abstract class: creation time, access time, modify time, name, permission, parent directory
+
+File class extend Base:  size, name, type, content(byte[])
+
+Directory class extend Base: List[Base];
+
+
+```
+final Directory root;
+
+public List<Base> resolve(String path){
+  assert path.startsWith("/");
+  String[] components = path.substring(1).split("/");
+  List<Base> bases = new ArrayList<Base>(components .length + 1);
+  bases.add(root);
+  
+  Base  base = root;
+  for(String s : components ){
+    if(base == null || !(base instancesof Directory)){
+        throe new Exception();
+    }
+    
+    if(!s.isEmpty()){
+      base = ((Directory)entry).getChild(s);
+      bases.add(base);
+    }
+  }
+  return bases;
+}
+```
