@@ -10,7 +10,7 @@
 
   **field**: List[Card] or Card[];  int dealtIndex 挡板；(记录发牌发到哪里了，此index之前不可访问，因为那些是已经发过的牌)
 
-  **method**:  shuffle()洗牌;   dealHand();发牌  
+  **method**:  shuffle()洗牌;   Card[] dealHand(int number);发牌  
 
 ```
 public void shuffle(){
@@ -26,6 +26,19 @@ public void shuffle(){
 
 - 1.3 Hand
 
+  **field**: List[Card] or Card[];
+
+  **method**: score()// BFS or DFS; addCards();
+
+   
    
           
 2. 再定义静态的模拟游戏过程： api, function, method
+
+
+- 2.1 simulate the game
+
+> game status s1 ---> rules + actions ---> s2 ---> check end ---> continue
+
+Class play:
+  **field**: Deck deck;  Hands[] hands;  HIT_UNTIL = 16;
